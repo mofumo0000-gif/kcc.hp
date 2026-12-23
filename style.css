@@ -479,6 +479,17 @@ button { background: none; border: 0; cursor: pointer; }
     transition: opacity .6s ease;
 }
 .modal__inner .ph img.m-slide.is-on { opacity: 1; }
+.modal__inner .ph video.m-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.modal__inner .ph video.m-slide.is-on { opacity: 1; }
 .m-arrow {
     position: absolute;
     top: 50%;

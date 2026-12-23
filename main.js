@@ -13,7 +13,7 @@ REPORTS.slice()
         a.className = "report reveal" + (i === 0 ? " report--feature" : "");
         a.dataset.cat = r.cat;
         a.innerHTML =
-            '<div class="ph" data-label="' + r.image + '"' + credits + '>' +
+            '<div class="ph" data-label="' + r.image + '"' + credits + (r.video ? ' data-video="images/' + r.video + '"' : '') + '>' +
             '<img src="images/' + r.image + '" alt="" onerror="this.remove()"></div>' +
             (i === 0 ? '<div>' + text + '</div>' : text);
         reportsList.appendChild(a);
@@ -80,7 +80,7 @@ document.querySelectorAll("#reportFilter button").forEach(btn => {
 
 const modal = document.getElementById("modal");
 const modalBody = document.getElementById("modalBody");
-function closeModal() { modal.classList.remove("is-open"); document.body.style.overflow = archive.classList.contains("is-open") ? "hidden" : ""; }
+function closeModal() { modalBody.querySelectorAll("video").forEach(v => v.pause()); modal.classList.remove("is-open"); document.body.style.overflow = archive.classList.contains("is-open") ? "hidden" : ""; }
 document.querySelectorAll(".report").forEach(r => {
     r.addEventListener("click", () => {
         const ph = r.querySelector(".ph").cloneNode(true);
@@ -104,8 +104,7 @@ let slideToken = 0, slideGo = null;
 function setupSlider(ph) {
     slideGo = null;
     const base = ph.querySelector("img");
-    if (!base) return;
-    const src = base.getAttribute("src");
+    const src = base ? base.getAttribute("src") : (ph.dataset.label ? "images/" + ph.dataset.label : "");
     const m = src.match(/^(.*)\.(jpe?g|png|webp)$/i);
     if (!m) return;
     const cand = [src];
@@ -120,12 +119,21 @@ function setupSlider(ph) {
     });
     function done() {
         if (--pending > 0 || token !== slideToken) return;
-        const list = found.filter(Boolean);
-        if (list.length < 2) return;
-        base.remove();
-        const imgs = list.map(c => {
-            const im = document.createElement("img");
-            im.src = c; im.alt = ""; im.className = "m-slide";
+        const slots = [];
+        found.forEach((c, i) => { if (c && i > 0) slots.push({ c, k: i + 1 }); });
+        if (!slots.length && !ph.dataset.video) return;
+        slots.unshift({ c: found[0] || null, k: 1 });
+        const list = slots;
+        if (base) base.remove();
+        const imgs = slots.map((s, n) => {
+            const v = n === 0 && ph.dataset.video;
+            const im = document.createElement(v ? "video" : s.c ? "img" : "span");
+            if (v) {
+                im.muted = true; im.loop = true; im.autoplay = true; im.playsInline = true;
+                if (s.c) im.poster = s.c;
+                im.src = ph.dataset.video;
+            } else if (s.c) { im.src = s.c; im.alt = ""; }
+            im.className = "m-slide";
             ph.appendChild(im);
             return im;
         });
@@ -149,8 +157,11 @@ function setupSlider(ph) {
         const baseCredit = ph.getAttribute("data-credit");
         function go(i) {
             cur = (i + imgs.length) % imgs.length;
-            if (baseCredit !== null) ph.setAttribute("data-credit", cur === 0 ? baseCredit : (ph.getAttribute("data-credit-" + (cur + 1)) ?? baseCredit));
-            imgs.forEach((im, k) => im.classList.toggle("is-on", k === cur));
+            if (baseCredit !== null) ph.setAttribute("data-credit", slots[cur].k === 1 ? baseCredit : (ph.getAttribute("data-credit-" + slots[cur].k) ?? baseCredit));
+            imgs.forEach((im, k) => {
+                im.classList.toggle("is-on", k === cur);
+                if (im.tagName === "VIDEO") { if (k === cur) im.play().catch(() => {}); else im.pause(); }
+            });
             dotBtns.forEach((d, k) => d.classList.toggle("is-on", k === cur));
         }
         go(0);
@@ -239,7 +250,7 @@ toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 const G_INTERVAL = 6000;
 
 const G_CAPTIONS = {
-    "g16.jpg": "撮影者：M.O",
+    "g16.jpg": "撮影者：R.S",
     "g18.jpg": "撮影者：A.O",
 };
 
