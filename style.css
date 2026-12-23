@@ -633,7 +633,7 @@ button { background: none; border: 0; cursor: pointer; }
 .request__notes h3 { margin: 0 0 20px; font-family: var(--serif-ja); font-size: 20px; }
 .request__notes ul { margin: 0; padding: 0; list-style: none; }
 .request__notes li { position: relative; padding: 12px 0 12px 20px; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 13.5px; line-height: 1.8; }
-.request__notes li::before { content: ""; position: absolute; left: 0; top: 22px; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; }
+.request__notes li::before { content: ""; position: absolute; left: 0; top: 22px; width: 7px; height: 7px; background: var(--red); border-radius: 50%; }
 
 .form { padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
 .form h3 { grid-column: 1 / -1; margin: 0; font-family: var(--serif-ja); font-size: 20px; }
