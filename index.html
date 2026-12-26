@@ -25,6 +25,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 <!-- ===== デザイン ===== -->
 <link rel="stylesheet" href="style.css">
+<!-- ===== 動き（アニメーション） ===== -->
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -91,8 +93,8 @@
 <section class="section section--white" id="about">
     <div class="container about">
         <div class="about__photos reveal">
-            <div class="ph" data-label="about1.jpg" data-credit="撮影者：Y.Y" data-credit-2="撮影者：Y.Y"><img src="images/about1.jpg" alt="" onerror="this.remove()"></div>
-            <div class="ph" data-label="about2.jpg" data-credit="撮影者：Y.K" data-credit-2="撮影者：M.A"><img src="images/about2.jpg" alt="" onerror="this.remove()"></div>
+            <div class="ph" data-label="about1.jpg" data-credit="撮影者：Y.Y" data-credit-2="撮影者：Y.Y"><img loading="lazy" decoding="async" src="images/about1.jpg" alt="" onerror="this.remove()"></div>
+            <div class="ph" data-label="about2.jpg" data-credit="撮影者：Y.K" data-credit-2="撮影者：M.A"><img loading="lazy" decoding="async" src="images/about2.jpg" alt="" onerror="this.remove()"></div>
         </div>
         <div class="about__text reveal">
             <div class="heading">
@@ -124,25 +126,25 @@
         </div>
         <div class="activities">
             <article class="card reveal">
-                <div class="ph" data-label="act1.jpg" data-credit="撮影者：Y.Y"><img src="images/act1.jpg" alt="" onerror="this.remove()"></div>
+                <div class="ph" data-label="act1.jpg" data-credit="撮影者：Y.Y"><img loading="lazy" decoding="async" src="images/act1.jpg" alt="" onerror="this.remove()"></div>
                 <span class="card__num">01</span>
                 <h3>撮影会</h3>
                 <p>月に1〜2回、主に土日に開催します。数人ずつの班に分かれて行動し、写真撮影や散策を楽しみます。</p>
             </article>
             <article class="card reveal">
-                <div class="ph" data-label="act2.jpg" data-credit="撮影者：S.A"><img src="images/act2.jpg" alt="" onerror="this.remove()"></div>
+                <div class="ph" data-label="act2.jpg" data-credit="撮影者：S.A"><img loading="lazy" decoding="async" src="images/act2.jpg" alt="" onerror="this.remove()"></div>
                 <span class="card__num">02</span>
                 <h3>パート会</h3>
                 <p>平日の授業後に行う気軽に参加できる活動です。授業終わりにふらっと写真を撮ったり、カメラについて語ったりすることができます。</p>
             </article>
             <article class="card reveal">
-                <div class="ph" data-label="act3.jpg" data-credit="撮影者：T.M"><img src="images/act3.jpg" alt="" onerror="this.remove()"></div>
+                <div class="ph" data-label="act3.jpg" data-credit="撮影者：T.M"><img loading="lazy" decoding="async" src="images/act3.jpg" alt="" onerror="this.remove()"></div>
                 <span class="card__num">03</span>
                 <h3>三田祭写真展</h3>
                 <p>部員一人ひとりの作品を発表する、年間の活動の集大成となる写真展です。日頃の活動や個人の制作を通して撮影した、選りすぐりの作品を展示します。</p>
             </article>
             <article class="card reveal">
-                <div class="ph" data-label="act4.jpg" data-credit="撮影者：M.A"><img src="images/act4.jpg" alt="" onerror="this.remove()"></div>
+                <div class="ph" data-label="act4.jpg" data-credit="撮影者：M.A"><img loading="lazy" decoding="async" src="images/act4.jpg" alt="" onerror="this.remove()"></div>
                 <span class="card__num">04</span>
                 <h3>そのほか合宿やイベント</h3>
                 <p>合宿や、早稲田大学をはじめとする他大学の写真部との合同撮影会、学年ごとのイベントなど、さまざまな企画を開催しています。学年や学部、大学の垣根を越えて交流を深められる機会もたくさんあります。</p>
@@ -236,14 +238,14 @@
             <h2 class="heading__ja">部員の作品</h2>
         </div>
         <div class="gallery reveal" id="galleryGrid">
-            <figure class="tall"><div class="ph" data-label="g1.jpg"><img src="images/g1.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:M.O</figcaption></figure>
-            <figure class="wide"><div class="ph" data-label="g2.jpg"><img src="images/g2.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:Y.Y</figcaption></figure>
-            <figure><div class="ph" data-label="g3.jpg"><img src="images/g3.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者：H.K</figcaption></figure>
-            <figure><div class="ph" data-label="g4.jpg"><img src="images/g4.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者：M.A</figcaption></figure>
-            <figure><div class="ph" data-label="g5.jpg"><img src="images/g5.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:Y.Y</figcaption></figure>
-            <figure class="tall"><div class="ph" data-label="g6.jpg"><img src="images/g6.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者：M.O</figcaption></figure>
-            <figure><div class="ph" data-label="g8.jpg"><img src="images/g8.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:H.F</figcaption></figure>
-            <figure class="wide"><div class="ph" data-label="g7.jpg"><img src="images/g7.jpg" alt="" onerror="this.remove()" style="object-position: center 80%"></div><figcaption>撮影者：H.K</figcaption></figure>
+            <figure class="tall"><div class="ph" data-label="g1.jpg"><img loading="lazy" decoding="async" src="images/g1.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:M.O</figcaption></figure>
+            <figure class="wide"><div class="ph" data-label="g2.jpg"><img loading="lazy" decoding="async" src="images/g2.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:Y.Y</figcaption></figure>
+            <figure><div class="ph" data-label="g3.jpg"><img loading="lazy" decoding="async" src="images/g3.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者：H.K</figcaption></figure>
+            <figure><div class="ph" data-label="g4.jpg"><img loading="lazy" decoding="async" src="images/g4.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者：M.A</figcaption></figure>
+            <figure><div class="ph" data-label="g5.jpg"><img loading="lazy" decoding="async" src="images/g5.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:Y.Y</figcaption></figure>
+            <figure class="tall"><div class="ph" data-label="g6.jpg"><img loading="lazy" decoding="async" src="images/g6.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者：M.O</figcaption></figure>
+            <figure><div class="ph" data-label="g8.jpg"><img loading="lazy" decoding="async" src="images/g8.jpg" alt="" onerror="this.remove()"></div><figcaption>撮影者:H.F</figcaption></figure>
+            <figure class="wide"><div class="ph" data-label="g7.jpg"><img loading="lazy" decoding="async" src="images/g7.jpg" alt="" onerror="this.remove()" style="object-position: center 80%"></div><figcaption>撮影者：H.K</figcaption></figure>
         </div>
         <div class="reports__more reveal">
             <button class="btn" id="worksOpen">すべての作品を見る</button>
@@ -420,5 +422,6 @@
 <!-- ===== 動き ===== -->
 <script src="reports.js"></script>
 <script src="main.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
